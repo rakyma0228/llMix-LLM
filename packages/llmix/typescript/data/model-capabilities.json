@@ -1,12 +1,13 @@
 {
   "_meta": {
     "description": "Model capability classification rules. Both Python and TypeScript consume this file for parity.",
-    "version": 1,
+    "version": 2,
     "patternType": "regex",
-    "note": "All prefix values are regex patterns anchored at start (^). Use ^o\\d to match o1/o2/o3/o4... but NOT opus/omni/orca. TEMP: code still uses inline regex — migrate to consuming this file."
+    "note": "All prefix values are regex patterns anchored at start (^), matched against the model id AFTER its gateway vendor prefix is stripped (openai/gpt-5.6-luna -> gpt-5.6-luna). Use ^o\\d to match o1/o2/o3/o4... but NOT opus/omni/orca."
   },
-  "reasoningModelPrefixes": ["^o\\d", "^gpt-5", "^codex-", "^computer-use"],
+  "reasoningModelPrefixes": ["^o\\d", "^gpt-5", "^codex-", "^computer-use", "^glm-"],
   "textVerbosityPrefixes": ["^gpt-5"],
+  "fixedTemperaturePrefixes": ["^o\\d", "^gpt-5", "^codex-", "^computer-use"],
   "modelClassRules": [
     { "prefix": "^gpt-5", "class": "gpt5" },
     { "prefix": "^o\\d", "class": "o-series" },
