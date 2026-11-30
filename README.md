@@ -37,11 +37,11 @@ You still own the prompt. You still own the SDK. LLMix owns the harness.
 
 ## Install
 
-| Runtime | Package | Import path |
-|---------|---------|-------------|
+| Runtime    | Package                    | Import path    |
+| ---------- | -------------------------- | -------------- |
 | TypeScript | `npm install @snoai/llmix` | `@snoai/llmix` |
-| Python | `pip install sno-llmix` | `llmix` |
-| Rust | `cargo add llmix-rs` | `llmix_rs` |
+| Python     | `pip install sno-llmix`    | `llmix`        |
+| Rust       | `cargo add llmix-rs`       | `llmix_rs`     |
 
 Python uses `sno-llmix` on PyPI because `llmix` was already taken. The import path is still `llmix`.
 The official registry commands ship with the TypeScript npm package as the
@@ -118,9 +118,7 @@ const response = await pipeline.call({
     common: { temperature: 0.2, maxOutputTokens: 512 },
     caching: { strategy: "memory" },
   },
-  messages: [
-    { role: "user", content: "Explain LLMix in one sentence." },
-  ],
+  messages: [{ role: "user", content: "Explain LLMix in one sentence." }],
 });
 
 console.log(response.content);
@@ -219,17 +217,17 @@ See the [Rust guide](docs/llmix/llmix-rust.md) for full `main` examples and feat
 
 ![LLMix request pipeline from config and cache lookup through circuit breaker, singleflight, key-pool rotation, retry loop, dispatch, and telemetry.](docs/llmix/images/llmix-call-pipeline.png)
 
-| Concern | What LLMix does |
-|---------|-----------------|
-| Response cache | L1 memory plus optional Redis L2, with cross-runtime canonical cache keys |
-| Key pools | Round-robin key selection, 429 rotation, and 401/403 dead-key eviction |
-| Retries | Jittered exponential backoff, with `Retry-After` honored |
-| Circuit breaker | Scoped by provider and effective base URL |
-| Singleflight | Collapses identical concurrent work into one upstream request |
-| Concurrency | AIMD adaptive semaphore, driven by rate-limit feedback |
-| Provider kwargs | Common config becomes provider-specific request fields |
-| Thinking tokens | Optional `<think>` extraction into normalized response objects |
-| Registry | Signed compiled config registry with one live `current.json` pointer |
+| Concern         | What LLMix does                                                           |
+| --------------- | ------------------------------------------------------------------------- |
+| Response cache  | L1 memory plus optional Redis L2, with cross-runtime canonical cache keys |
+| Key pools       | Round-robin key selection, 429 rotation, and 401/403 dead-key eviction    |
+| Retries         | Jittered exponential backoff, with `Retry-After` honored                  |
+| Circuit breaker | Scoped by provider and effective base URL                                 |
+| Singleflight    | Collapses identical concurrent work into one upstream request             |
+| Concurrency     | AIMD adaptive semaphore, driven by rate-limit feedback                    |
+| Provider kwargs | Common config becomes provider-specific request fields                    |
+| Thinking tokens | Optional `<think>` extraction into normalized response objects            |
+| Registry        | Signed compiled config registry with one live `current.json` pointer      |
 
 The defaults are meant to be boring. Tune them when real traffic gives you a reason.
 
@@ -280,7 +278,9 @@ Load it directly when editing or testing a preset:
 ```typescript
 import { loadMdaConfig } from "@snoai/llmix";
 
-const config = await loadMdaConfig("./config/llm/source/search_summary/openai_fast.mda");
+const config = await loadMdaConfig(
+  "./config/llm/source/search_summary/openai_fast.mda",
+);
 ```
 
 ```python
@@ -459,16 +459,16 @@ project-local registry compiler.
 
 The public dispatch helpers cover the providers we actually test.
 
-| Provider | Python | TypeScript | Notes |
-|----------|--------|------------|-------|
-| OpenAI | `openai_dispatch` | `openaiDispatch` | OpenAI Responses and chat-style flows |
-| Anthropic | `anthropic_dispatch` | `anthropicDispatch` | Messages API, thinking budget validation |
-| Gemini | `gemini_dispatch` | `geminiDispatch` | Google GenAI-compatible params |
-| OpenRouter | `openrouter_dispatch` | `openrouterDispatch` | OpenAI-compatible |
-| DeepInfra | `deepinfra_dispatch` | `deepinfraDispatch` | OpenAI-compatible |
-| Novita | `novita_dispatch` | `novitaDispatch` | OpenAI-compatible |
-| Together | `together_dispatch` | `togetherDispatch` | OpenAI-compatible |
-| Sno GPU | `sno_gpu_dispatch` | `snoGpuDispatch` | On-prem OpenAI-compatible GPU endpoints |
+| Provider   | Python                | TypeScript           | Notes                                    |
+| ---------- | --------------------- | -------------------- | ---------------------------------------- |
+| OpenAI     | `openai_dispatch`     | `openaiDispatch`     | OpenAI Responses and chat-style flows    |
+| Anthropic  | `anthropic_dispatch`  | `anthropicDispatch`  | Messages API, thinking budget validation |
+| Gemini     | `gemini_dispatch`     | `geminiDispatch`     | Google GenAI-compatible params           |
+| OpenRouter | `openrouter_dispatch` | `openrouterDispatch` | OpenAI-compatible                        |
+| DeepInfra  | `deepinfra_dispatch`  | `deepinfraDispatch`  | OpenAI-compatible                        |
+| Novita     | `novita_dispatch`     | `novitaDispatch`     | OpenAI-compatible                        |
+| Together   | `together_dispatch`   | `togetherDispatch`   | OpenAI-compatible                        |
+| Sno GPU    | `sno_gpu_dispatch`    | `snoGpuDispatch`     | On-prem OpenAI-compatible GPU endpoints  |
 
 Rust currently ships the neutral pipeline plus feature-gated helpers for OpenAI, Anthropic, Gemini, and Sno GPU. Treat Rust provider helpers as beta. The cache, key-pool, registry, retry, and pipeline contract are aligned with Python and TypeScript.
 
@@ -478,20 +478,20 @@ OpenAI-compatible providers reuse the OpenAI request shape with provider-specifi
 
 ## Environment Variables
 
-| Variable | Purpose |
-|----------|---------|
-| `OPENAI_API_KEY` / `OPENAI_KEYS` | OpenAI key or comma-separated key pool |
-| `ANTHROPIC_API_KEY` / `ANTHROPIC_KEYS` | Anthropic key or comma-separated key pool |
-| `GEMINI_API_KEY` / `GEMINI_KEYS` | Gemini key or comma-separated key pool |
-| `OPENROUTER_API_KEY` / `OPENROUTER_KEYS` | OpenRouter key or comma-separated key pool |
-| `DEEPINFRA_API_KEY` / `DEEPINFRA_KEYS` | DeepInfra key or comma-separated key pool |
-| `TOGETHER_API_KEY` / `TOGETHER_KEYS` | Together key or comma-separated key pool |
-| `NOVITA_API_KEY` / `NOVITA_KEYS` | Novita key or comma-separated key pool |
-| `SNO_LLM_API_KEY` | Sno GPU direct dispatcher fallback |
-| `SNO_GPU_API_KEY` / `SNO_GPU_KEYS` | Sno GPU key-pool variables for provider id `sno-gpu` |
-| `GPU_BASE_URL` | Sno GPU base URL |
-| `REDIS_URL` | Redis response-cache URL |
-| `LLMIX_STATE_DIR` | Lock files, batch metadata, and kill-switch state |
+| Variable                                 | Purpose                                              |
+| ---------------------------------------- | ---------------------------------------------------- |
+| `OPENAI_API_KEY` / `OPENAI_KEYS`         | OpenAI key or comma-separated key pool               |
+| `ANTHROPIC_API_KEY` / `ANTHROPIC_KEYS`   | Anthropic key or comma-separated key pool            |
+| `GEMINI_API_KEY` / `GEMINI_KEYS`         | Gemini key or comma-separated key pool               |
+| `OPENROUTER_API_KEY` / `OPENROUTER_KEYS` | OpenRouter key or comma-separated key pool           |
+| `DEEPINFRA_API_KEY` / `DEEPINFRA_KEYS`   | DeepInfra key or comma-separated key pool            |
+| `TOGETHER_API_KEY` / `TOGETHER_KEYS`     | Together key or comma-separated key pool             |
+| `NOVITA_API_KEY` / `NOVITA_KEYS`         | Novita key or comma-separated key pool               |
+| `SNO_LLM_API_KEY`                        | Sno GPU direct dispatcher fallback                   |
+| `SNO_GPU_API_KEY` / `SNO_GPU_KEYS`       | Sno GPU key-pool variables for provider id `sno-gpu` |
+| `GPU_BASE_URL`                           | Sno GPU base URL                                     |
+| `REDIS_URL`                              | Redis response-cache URL                             |
+| `LLMIX_STATE_DIR`                        | Lock files, batch metadata, and kill-switch state    |
 
 `load_keys_from_env("provider-name")` checks `PROVIDER_NAME_KEYS` first, then `PROVIDER_NAME_API_KEY`. Dashes become underscores.
 
@@ -525,10 +525,6 @@ bun run test
 ```
 
 ---
-
-## License
-
-[Apache-2.0](LICENSE)
 
 ## Related
 
