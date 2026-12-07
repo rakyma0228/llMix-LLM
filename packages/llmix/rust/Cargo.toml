@@ -39,7 +39,7 @@ snoai-mda-config = { path = "../../mda-config/rust", version = "1.1.2" }
 thiserror = "2.0.18"
 tokio = { version = "1.52.3", features = ["fs", "macros", "rt", "sync", "time"] }
 redis = { version = "=1.8.3", optional = true, default-features = false, features = ["tokio-comp"] }
-url = { version = "=2.5.8", optional = true }
+url = { version = "=2.5.9", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.52.3", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
